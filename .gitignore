@@ -1,0 +1,25 @@
+# Local build outputs
+*.exe
+*.test
+*.out
+# Private audio and disc images
+*.mp3
+*.wav
+*.flac
+*.iso
+*.bin
+# Local exports, logs and backups
+CDJ_BPM_*.csv
+last-error.txt
+*.log
+*.tmp
+*.BAK
+*.NEW
+# Private research and archives
+/research/
+*.zip
+*.7z
+# OS/editor files
+Thumbs.db
+.DS_Store
+.vscode/
