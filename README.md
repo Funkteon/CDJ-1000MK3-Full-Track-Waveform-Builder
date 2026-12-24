@@ -4,7 +4,9 @@ A portable Windows application for preparing music for the Pioneer CDJ-1000MK3, 
 
 The CDJ-1000MK3 normally builds its full-track waveform as the track plays. This utility analyses the music on a PC beforehand and creates the Pioneer PDJ waveform databases on an SD card, so the deck can display the waveform when a compatible track is loaded. It also provides tools for checking and preparing MP3 collections before playback.
 
-**Current development version:** v1.0 RC15.8 (release candidate). This is an independently developed, unofficial project. Back up your SD card and music before using it.
+**Latest public release:** [v1.0.0](https://github.com/Funkteon/CDJ-1000MK3-Full-Track-Waveform-Builder/releases/tag/v1.0.0) (24 December 2026). Free for users to download as a standalone Windows executable. This is an independently developed, unofficial project. Back up your SD card and music before using it.
+
+**[Download v1.0.0 for Windows x64](https://github.com/Funkteon/CDJ-1000MK3-Full-Track-Waveform-Builder/releases/download/v1.0.0/CDJ1000MK3_Waveform_Generator_v1.0.0.exe)**
 
 ## Features
 
@@ -12,31 +14,34 @@ The CDJ-1000MK3 normally builds its full-track waveform as the track plays. This
 - Supports standard Audio CDs, MP3 CDs, supported ISO and BIN/CUE disc images, and SD MP3 collections for Weamdreaver's firmware.
 - Displays estimated BPM to one decimal place, with an indication of low-confidence results, and colour-coded CBR (green) and VBR (red) detection.
 - Provides track preview playback, waveform seeking, a stereo peak meter, live search and artist/album editing for supported SD MP3 tracks.
-- Includes a manual, non-re-encoding MP3 gain editor with before/after waveform previews and clipping warnings, powered by embedded mp3rgain.
-- Renames individual MP3 files and moves them between existing or new folders via a right-click menu.
-- Offers lossless VBR-to-320 kbps CBR repacking using a one-time local MP3packer import, with strict audio verification before replacement.
+- Includes a reversible native MP3 gain editor for matched PC originals and SD copies, with waveform previews and clipping checks.
+- Renames MP3 files and moves selected tracks between existing or new folders, coordinating verified PC originals and SD copies.
+- Synchronises MP3 collections from PC to SD, including Quick Move checks, recovery receipts and explicit read-only full SD verification.
 - Reuses content-addressed waveform and BPM caches to speed up subsequent SD scans.
-- Checks SD partition style and filesystem compatibility; exports track analysis to CSV; creates local backups before gain changes, conversions and applicable database updates.
+- Checks SD partition style and filesystem compatibility; exports track analysis to CSV; retains recovery records and backups where required.
+- Modernised native Windows UI with compact drive selectors, Storage and Settings menus, progressive waveform colouring, two progress bars, and a detailed cumulative session log with Expand and Copy.
 
 ## Requirements
 
-Windows 10 or 11, 64-bit, with Windows Media Foundation available (Windows N editions may need the Media Feature Pack). A compatible SD card and reader are required for PDJ export. Use a backed-up MBR/FAT32 card for SD MP3 playback; FAT12/16 are detectable but not confirmed across firmware/card combinations. Administrator access may be needed for raw read-only disk access.
+Windows 10 or 11, 64-bit, with Windows Media Foundation available (Windows N editions may need the Media Feature Pack). A compatible SD card and reader are required for PDJ export. Use a backed-up, deck-compatible SD card; a 1 GB SDSC card with MBR/FAT32 was successful during development. A card recognised by Windows is not necessarily compatible with the deck. Administrator access may be needed for raw read-only disk access.
 
 For MP3 playback directly from SD, install compatible Weamdreaver firmware on the CDJ separately. Version 2.64 has been used successfully during development. Original Pioneer firmware does not provide SD MP3 playback. Firmware is not installed or supplied by this application.
 
 ## Download and quick start
 
-When a release is published, download the Windows executable from the repository's [Releases](https://github.com/Funkteon/CDJ-1000MK3-Full-Track-Waveform-Builder/releases) page. No installer, account, network connection or Go installation is required for normal operation. The optional MP3packer conversion feature requires a one-time ZIP import.
+Download the Windows executable from the repository's [Releases](https://github.com/Funkteon/CDJ-1000MK3-Full-Track-Waveform-Builder/releases) page. No installer, account, network connection or Go installation is required for normal operation. Optional experimental FFmpeg testing requires a separately supplied copy of FFmpeg. The executable is unsigned. The original application source code has not been published; GitHub's automatically generated source archives contain only public repository files.
 
 1. Back up your music and SD card. For SD MP3 mode, put your recordings in the root `MP3` folder, optionally using subfolders.
 2. Launch the executable and select the SD card as the source. Click **Scan SD Card**. Review compatibility warnings and the analysed tracks.
 3. Select the same card as the destination. Keep **Cache ON** unless you need to force fresh analysis.
-4. Click **Generate waveforms & export**, check the destination and confirm. Wait for completion, then safely eject the card.
-5. Insert the card in the CDJ and check playback and the waveform display before relying on it at a gig.
+4. Click **Generate waveforms & export** or use **Sync from PC** to prepare a collection. Check the destination and wait for successful completion.
+5. After your last edit, safely eject and reconnect the SD card, select **Verify SD card**, then safely eject again. Insert it in the CDJ and check playback and the waveform display before relying on it at a gig.
 
 For optical media, select the disc drive or browse to a supported disc image, select the SD destination and generate/export the waveforms. The CDJ must play the corresponding original disc to use its stored waveform database.
 
 ## Documentation
+
+The detailed user, storage, troubleshooting and technical guides below were written for earlier development builds. Some menu locations and workflows have changed. Follow the v1.0.0 release notes and quick start above where they differ.
 
 | Document | Contents |
 | --- | --- |
@@ -52,7 +57,7 @@ For optical media, select the disc drive or browse to a supported disc image, se
 
 BPM estimates are guides only. The CDJ-1000MK3 determines BPM dynamically during playback; this utility does not write its calculated BPM into MP3 or PDJ metadata. The waveform is a visual representation of selected signal characteristics, not a loudness or clipping meter. Generated waveforms aim to reproduce the deck's display, but exact agreement for every recording is not guaranteed.
 
-SD MP3 export maintains one active collection; cue points and history may not survive all library changes. Keep a separate backup of the full card. VBR repacking is restricted to compatible MPEG-1 Layer III streams and is rejected if verification fails. RC15.8's full conversion workflow still requires Windows and physical-CDJ validation. Drag-and-drop, multi-track moves and automatic loudness normalisation are not implemented.
+SD MP3 export maintains one active collection; cue points and history may not survive all library changes. Keep a separate backup of the full card. The earlier direct-on-card VBR repacking and legacy gain utility workflows are disabled. The current native gain editor remains available. Exact hardware compatibility is not guaranteed; the final public packaging was cross-compiled and checked with automated tests, not separately exercised on a physical CDJ.
 
 ## Credits
 
@@ -62,4 +67,4 @@ Thanks also to the developers of [mp3rgain](https://github.com/M-Igashi/mp3rgain
 
 ## Licence and use
 
-See [Third-party notices](THIRD_PARTY_NOTICES.md). The repository owner's licence for the original application code must be established separately; third-party licences continue to apply to their respective components. Use the application on music you are entitled to modify, and keep independent backups. This release candidate is experimental software and comes with no guarantee of compatibility or recovery after a failed write.
+See [Third-party notices](THIRD_PARTY_NOTICES.md). The public download is provided free of charge; the original application source code has not been published or granted an open-source licence. Use the application on music you are entitled to modify, and keep independent backups. No guarantee of compatibility or recovery after a failed write is made.

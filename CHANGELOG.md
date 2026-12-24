@@ -1,6 +1,15 @@
 # Changelog
 
-A selected history of the major development milestones. Release candidates remain experimental.
+A selected history of the major development milestones. Earlier release candidates were private development builds.
+
+## v1.0.0 (24 December 2026)
+
+- First public standalone Windows x64 release, based on RC16.2.58; no application source code is included.
+- Native UI modernisation, compact drive controls, settings and storage menus, progressive waveform colouring, two progress indicators, cumulative session diagnostics and application icon.
+- Content-addressed waveform/BPM cache, verified PC-to-SD synchronisation, multi-track folder moves, Quick Move and full verification.
+- Reversible native gain editor, receipt-backed recovery, and improved decoder and I/O profiling. Waveform calculation and the established verification safeguards are retained.
+- Retired direct SD editing helper executables (MP3packer and mp3rgain) are omitted. The active native gain editor remains available.
+- Automated verification: 246 regression tests passed, one optional skip; Windows x64 executable and icon resource verified. Prior RC16.2 physical-CDJ development tests succeeded.
 
 ## v1.0 RC15.8
 
@@ -49,9 +58,6 @@ A selected history of the major development milestones. Release candidates remai
 - Reverse-engineered waveform file structures and disc/card identity calculations; introduced optical media and SD MP3 support.
 - Implemented firmware-derived waveform DSP, parallel analysis, playback preview, stereo peak meter, ID3 editing and persistent waveform caching.
 
-## Planned
+## Earlier planned work (historical)
 
-- Multi-track selection and drag-and-drop folder movement.
-- Automatic loudness recommendations and built-in gain undo.
-- Storage and backup management interface.
-- Broader hardware testing and review of dependency distribution.
+The private RC15.x roadmap included multi-track selection, folder movement, gain undo, storage/backup management and broader hardware testing. See the current release notes for delivered features and limitations.
