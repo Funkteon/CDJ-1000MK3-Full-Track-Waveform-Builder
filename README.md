@@ -1,12 +1,15 @@
 # CDJ-1000MK3 Full Track Waveform Builder
 
-A portable Windows application for preparing music for the Pioneer CDJ-1000MK3, with support for original CD playback and SD MP3 playback using Weamdreaver's modified firmware.
+A free, portable Windows **MP3 library manager and full-track waveform generator** for the Pioneer CDJ-1000MK3. Prepare and organise your PC music collection, synchronise it to an SD card in your chosen track order for the deck's browser, manage files and folders, and pre-generate waveforms. Supports original CD playback and SD MP3 playback using Weamdreaver's modified firmware.
 
 The CDJ-1000MK3 normally builds its full-track waveform as the track plays. This utility analyses the music on a PC beforehand and creates the Pioneer PDJ waveform databases on an SD card, so the deck can display the waveform when a compatible track is loaded. It also provides tools for checking and preparing MP3 collections before playback.
 
 **Latest public release:** [v1.0.0](https://github.com/Funkteon/CDJ-1000MK3-Full-Track-Waveform-Builder/releases/tag/v1.0.0) (24 December 2026). Free for users to download as a standalone Windows executable. This is an independently developed, unofficial project. Back up your SD card and music before using it.
 
 **[Download v1.0.0 for Windows x64](https://github.com/Funkteon/CDJ-1000MK3-Full-Track-Waveform-Builder/releases/download/v1.0.0/CDJ1000MK3_Waveform_Generator_v1.0.0.exe)**
+
+> [!IMPORTANT]
+> **Administrator access is required.** In Windows File Explorer, right-click `CDJ1000MK3_Waveform_Generator_v1.0.0.exe`, choose **Run as administrator**, and approve the Windows User Account Control prompt. Always launch the trusted executable this way so it can access the SD card directly for synchronisation, waveform export and verification.
 
 ## Features
 
@@ -16,14 +19,14 @@ The CDJ-1000MK3 normally builds its full-track waveform as the track plays. This
 - Provides track preview playback, waveform seeking, a stereo peak meter, live search and artist/album editing for supported SD MP3 tracks.
 - Includes a reversible native MP3 gain editor for matched PC originals and SD copies, with waveform previews and clipping checks.
 - Renames MP3 files and moves selected tracks between existing or new folders, coordinating verified PC originals and SD copies.
-- Synchronises MP3 collections from PC to SD, including Quick Move checks, recovery receipts and explicit read-only full SD verification.
+- Synchronises MP3 collections from PC to SD in the selected track order for CDJ browsing, including Quick Move checks, recovery receipts and explicit read-only full SD verification.
 - Reuses content-addressed waveform and BPM caches to speed up subsequent SD scans.
 - Checks SD partition style and filesystem compatibility; exports track analysis to CSV; retains recovery records and backups where required.
 - Modernised native Windows UI with compact drive selectors, Storage and Settings menus, progressive waveform colouring, two progress bars, and a detailed cumulative session log with Expand and Copy.
 
 ## Requirements
 
-Windows 10 or 11, 64-bit, with Windows Media Foundation available (Windows N editions may need the Media Feature Pack). A compatible SD card and reader are required for PDJ export. Use a backed-up, deck-compatible SD card; a 1 GB SDSC card with MBR/FAT32 was successful during development. A card recognised by Windows is not necessarily compatible with the deck. Administrator access may be needed for raw read-only disk access.
+Windows 10 or 11, 64-bit, with Windows Media Foundation available (Windows N editions may need the Media Feature Pack). A compatible SD card and reader are required for PDJ export. Use a backed-up, deck-compatible SD card; a 1 GB SDSC card with MBR/FAT32 was successful during development. A card recognised by Windows is not necessarily compatible with the deck. Administrator access is required: always use **Run as administrator** when launching the application, including for independent raw SD verification.
 
 For MP3 playback directly from SD, install compatible Weamdreaver firmware on the CDJ separately. Version 2.64 has been used successfully during development. Original Pioneer firmware does not provide SD MP3 playback. Firmware is not installed or supplied by this application.
 
@@ -32,7 +35,7 @@ For MP3 playback directly from SD, install compatible Weamdreaver firmware on th
 Download the Windows executable from the repository's [Releases](https://github.com/Funkteon/CDJ-1000MK3-Full-Track-Waveform-Builder/releases) page. No installer, account, network connection or Go installation is required for normal operation. Optional experimental FFmpeg testing requires a separately supplied copy of FFmpeg. The executable is unsigned. The original application source code has not been published; GitHub's automatically generated source archives contain only public repository files.
 
 1. Back up your music and SD card. For SD MP3 mode, put your recordings in the root `MP3` folder, optionally using subfolders.
-2. Launch the executable and select the SD card as the source. Click **Scan SD Card**. Review compatibility warnings and the analysed tracks.
+2. Right-click the downloaded executable, select **Run as administrator**, approve the UAC prompt, and select the SD card as the source. Click **Scan SD Card**. Review compatibility warnings and the analysed tracks.
 3. Select the same card as the destination. Keep **Cache ON** unless you need to force fresh analysis.
 4. Click **Generate waveforms & export** or use **Sync from PC** to prepare a collection. Check the destination and wait for successful completion.
 5. After your last edit, safely eject and reconnect the SD card, select **Verify SD card**, then safely eject again. Insert it in the CDJ and check playback and the waveform display before relying on it at a gig.

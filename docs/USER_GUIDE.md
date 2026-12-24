@@ -6,7 +6,7 @@
 
 Use a spare SD card or create a complete backup of the card, including music, PIONEER and existing cue/history data. Keep your master music collection separately. You need free space on the PC for temporary analysis files and original MP3 backups, and sufficient space on the card for modified files. Do not remove the card or edit it with another program during an operation.
 
-Windows 10/11 x64 and Media Foundation are required. On Windows N, install the official Media Feature Pack if decoding is unavailable. No FFmpeg, Rust or Go runtime is required to run the executable. The program is currently unsigned; verify the release hash and origin before running it. Do not disable security controls to launch it or its helper utilities. If raw disk access is denied, relaunch with administrator access only if you trust the executable.
+Windows 10/11 x64 and Media Foundation are required. On Windows N, install the official Media Feature Pack if decoding is unavailable. No FFmpeg, Rust or Go runtime is required to run the executable. The program is currently unsigned; verify the release hash and origin before running it. Do not disable security controls to launch it or its helper utilities. For the public v1.0.0 release, administrator access is required. After verifying that you trust the official executable, right-click it in File Explorer, select **Run as administrator**, and approve the Windows UAC prompt before accessing the SD card.
 
 ## 2. SD MP3 preparation
 

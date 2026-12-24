@@ -5,7 +5,7 @@
 | Symptom | What to check |
 | --- | --- |
 | SD card absent from drive list | Refresh drives, check the reader and Windows drive letter; manually select the correct card if needed. Never select the system drive. |
-| Access denied | Raw reads may need administrator access. Only elevate a trusted executable. |
+| Access denied | v1.0.0 must be run as administrator. Close the application, right-click the trusted official EXE, choose **Run as administrator**, and approve the Windows UAC prompt. |
 | GPT or unsupported filesystem warning | Back up the entire card. Check the partition style and filesystem. MBR/FAT32 is recommended for SD MP3 playback; do not format until the backup is verified. |
 | CDJ displays MOUNT FAILED or an incomplete file count | Record firmware version, exact error, card layout and sequence. Preserve the failed state. Try a normal power cycle after safe removal/reinsertion if appropriate; consult the firmware project. Do not delete PIONEER or assume a PDJ fault. |
 | Waveform absent on CDJ | Confirm the correct firmware, source/destination, successful export and matching disc/card identity. Rescan after changes and explicitly generate/export. Test a few tracks on a backed-up card. |
