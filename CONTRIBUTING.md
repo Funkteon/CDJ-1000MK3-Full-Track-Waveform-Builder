@@ -1,17 +1,9 @@
 # Contributing
 
-Thank you for helping test and improve the CDJ-1000MK3 Full Track Waveform Builder. Feedback from physical decks and different SD cards is especially useful.
+The first public release is a free standalone Windows executable. The original application source code is not currently published; GitHub's auto-generated source archives include the public documentation only.
 
-## Bug reports
+Feedback, reproducible bug reports and feature suggestions are welcome through [GitHub Issues](https://github.com/Funkteon/CDJ-1000MK3-Full-Track-Waveform-Builder/issues). Please check existing issues, the [user guide](docs/USER_GUIDE.md) and [troubleshooting](docs/TROUBLESHOOTING.md) first.
 
-Open an issue using the bug report template. Include exact application/firmware versions, Windows version, source type, card capacity, partition style, filesystem, cluster size, track/folder counts, cache setting and steps to reproduce. Describe what happened, what you expected, and whether the issue also happens on the deck without generated PDJs. If available, include a redacted last-error.txt and relevant screenshots.
+For a useful bug report, include the application version, Windows version, whether it was run as administrator, card/reader, filesystem and cluster size, deck and firmware version, the exact operation and the expected and actual behaviour. Include the cumulative session timings via **Expand** and **Copy**, and the relevant error report if available. Describe the physical CDJ result separately from the Windows verification result.
 
-Do not publicly attach commercial audio, proprietary firmware or full raw card snapshots. Remove personal paths and sensitive data. Use synthetic or redistributable samples wherever possible. Never test modifications on the only copy of your music.
-
-## Feature requests
-
-Explain your use case, the expected workflow and any effect on card identity, PDJ data, compatibility, or original audio files. State whether the request relates to original firmware or modified SD MP3 playback.
-
-## Code changes (once source is published)
-
-Keep changes narrowly scoped and include relevant regression tests. Preserve existing waveform/DSP, BPM cache, raw FAT addressing and PDJ validation behaviour unless the change explicitly addresses one of them. Avoid silent overwrites, destructive repairs, unverified helper binaries and genre-specific hard-coded tempo fixes. Cross-compilation is not a substitute for Windows and hardware testing. Document all optional skips, test limitations and any changes affecting cue/history. Confirm the repository's licence and rights to contribute before submitting code.
+Use a backed-up, known-compatible spare card for deliberate regression testing, and never publish private audio, paths or recovery files unnecessarily. Do not interrupt a write, clear recovery records, or reformat a card as part of routine testing. Source-code pull requests cannot currently be reviewed against the private application source; documentation corrections and suggestions are welcome.

@@ -1,35 +1,39 @@
-# Technical overview
+# Technical notes: v1.0.0
 
-[Back to README](../README.md)
+## Architecture and waveform fidelity
 
-The application is a native Go/Win32 Windows x64 GUI. MP3 decoding uses Windows Media Foundation; the executable does not need FFmpeg. Development builds use Go 1.23.2 with CGO disabled. The waveform implementation is derived from research into native Pioneer waveforms, PDJ records and DSP behaviour, and is an independent approximation validated against selected native reference outputs. It is not claimed to be bit-exact for every input.
+The public release is a native Go/Win32 Windows x64 application with Windows Media Foundation as its standard decoder. The original application source is not published. The downloadable EXE does not require Go, MP3packer or mp3rgain to run.
 
-## PDJ and collection identity
+The analysis uses a firmware-derived DSP implementation that targets the CDJ-1000MK3's fine 100-column and coarse 50-column waveform representation. The fine display grid has seven dot heights. The Pioneer databases associate generated waveform records with the disc or SD MP3 catalogue and its corresponding identifier. The actual deck must recognise that catalogue/identity for the records to be usable.
 
-The application builds native-style `PIONEER INFO` databases containing W001 (50 coarse amplitude values per track) and W002 (100 fine amplitude values per track), plus index and checksum records. SD MP3 identity depends on raw FAT enumeration, collection characteristics and firmware-derived virtual sector addresses; it is distinct from each file's SHA-256 cache key. Raw SD reads are read-only. File changes require re-enumeration even if cached audio analysis can be reused. Current SD export uses one active collection and a 48-byte index. Optical export uses separate multi-disc indexing conventions; MP3 CDs share the MPJ folder and should not be mixed casually with SD MP3 libraries.
+The display approximates the firmware signal-processing results; exact agreement on every possible file or firmware revision is not guaranteed. The UI's progressive colouring reports processing progress and does not modify the calculated waveform heights.
 
-The writer checks existing layouts and backups, verifies output and attempts rollback on failure. Cue/history may be reset or become ambiguous when identities/layouts change; same-address reorderings are not always distinguishable from a PDJ alone. The application cannot repair firmware mounting bugs or FAT corruption.
+BPM uses an independent offline estimate, with confidence information and ambiguity handling; it is not written as a CDJ playback BPM value. The waveform and BPM caches are content-addressed and separate from card integrity evidence.
 
-## BPM analysis
+## SD catalogue, synchronisation and verification
 
-A native offline estimator uses rhythmic energy, onset features, autocorrelation, spectral periodicity and harmonic evidence to resolve tempo candidates. It retains fractional tempo measurements and flags low confidence. The RC15.3 octave check addresses a documented half-time error while retaining the prior detector's other outputs in the tested collection. The approximate analysis range is 65–200 BPM. Complex subdivision, variable tempo and genuinely slow material remain limitations. Confidence is an internal heuristic, not a calibrated probability.
+The active SD library management path uses conventional Windows filesystem operations, not the earlier experimental raw FAT sector reordering/re-bake workflow. The application checks removable-media identity and layout, builds a native FAT catalogue, plans the selected order and updates the associated Pioneer files. The application can read FAT12/16/32 layouts, but successful filesystem checks do not establish physical deck compatibility. The 1 GB MBR/FAT32 SDSC development card was physically tested successfully.
 
-## Validation evidence
+The tool distinguishes:
 
-- RC15.8's recorded regression run reports 113 passing top-level tests across two packages and 11 optional skips. The Windows amd64 program and test executable cross-compiled successfully. These are development results, not a guarantee of end-to-end Windows or hardware behaviour.
-- A comparison of the supplied RC15.2 and RC15.3 CSV exports, matched by full SHA-256, confirms that all 86 recordings matched and exactly one BPM/confidence pair changed: Wasteland from 65.00 to 130.00 BPM. The user confirmed 130 BPM on a physical CDJ. The other 85 pairs were unchanged. This demonstrates regression stability on that collection, not 100% verified accuracy across all 86 tracks.
-- Earlier SD waveform playback was reported successful with Weamdreaver v2.64. Not all card capacities, filesystem variants, track counts, native waveforms or optical cases have been independently tested.
-- The RC15.8 MP3packer import and verification paths were tested in the development suite, but actual repacker execution, full PCM verification on Windows and converted CDJ playback remain to be validated.
+- Metadata-only scan: catalogue, tags, layout checks and matching saved analysis display; no PDJ writes or complete audio integrity check.
+- Generate/export: analyse and reuse waveform/BPM results, plan the Pioneer files, then perform the checks required for the operation. A no-change result can avoid card writes and a second complete audio pass. Do not treat it as explicit full verification.
+- PC-to-SD sync and edits: verify affected PC originals and destinations, use recovery/evidence records and check the resulting layout and Pioneer files before completing a transaction.
+- Quick Move: eligible verified moves may reuse established SD audio hashes rather than reread all audio. Evidence is tied to the card and layout, and is checked again; invalid evidence triggers a more comprehensive path or a refusal. It is not interchangeable with the final explicit verification.
+- Verify SD card: read-only checks of the recorded collection using Windows named files and independent raw reads, full audio SHA-256 checks, native order, allocation, mirrored FATs and Pioneer files. Verification after safe ejection and reconnection is recommended following the last edit.
 
-## Building from reviewed source
+The two full audio read paths provide independent evidence and are intentionally retained for full verification. On the development reader around 264 MiB per pass took roughly 24 to 25 seconds, so a final verification around 49 seconds was expected. Actual performance varies by card, reader, PC and operating-system caching; this is not a speed guarantee.
 
-When the source is published, retain the required Go files, internal packages, `go.mod`, `build_windows.cmd`, and verified bundled mp3rgain executable and notices in `third_party/mp3rgain/`. The embed directives require those two files. Public test fixtures must be reviewed for redistribution and privacy; optional tests depend on additional local material, so a sanitised public source tree may need fixture replacements or explicit skips before its tests are reproducible.
+Changes to folder/file associations can reset playback history and cue data. Keep independent backups and do not bypass recovery prompts. A successful verification cannot establish the deck's firmware compatibility or predict future media failure.
 
-On Windows with Go 1.23.2 installed, run `build_windows.cmd`. The script runs `go test -v ./...` and builds a GUI executable. On a Unix-like build host, the equivalent Windows build is:
+## Decoder experiments
 
-```sh
-go test -v ./...
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags='-H windowsgui -s -w' -o CDJ1000MK3_Waveform_Generator_v1.0_RC15.8.exe .
-```
+An optional experimental FFmpeg workflow can be used to compare candidate results with reference waveforms. Supply your own FFmpeg executable if using this testing option. The ordinary workflow uses Windows Media Foundation by default; matching results for particular test collections are not proof of identical outputs for every encoding. No separate decoder download is required for normal use.
 
-Cross-compilation does not test native UI or hardware integration. Keep local tests on backed-up cards and preserve regression data that is lawful to redistribute. No firmware binary is needed for normal compilation.
+The active native gain editor supports eligible single-track adjustments using MP3 frame gain fields with verified PC/SD copies, preview, clipping checks and recovery records. It does not use the retired mp3rgain executable. VBR-to-CBR repacking and direct artist/album tag editing from earlier private builds are disabled. CBR/VBR detection and artist/album display are still available.
+
+## Release validation
+
+v1.0.0 is based on private RC16.2.58. The final packaging was cross-compiled, the icon resource checked, and 246 automated regression tests passed with one optional test skipped. Earlier RC16.2 builds were repeatedly checked on the physical CDJ. The final public packaging was not separately run on a physical deck.
+
+The release notes include the SHA-256 checksum of the public executable. See [third-party notices](../THIRD_PARTY_NOTICES.md) for dependency credits and licence information, and the [changelog](../CHANGELOG.md) for historical development milestones.

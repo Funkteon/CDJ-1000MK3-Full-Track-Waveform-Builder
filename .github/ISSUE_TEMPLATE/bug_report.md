@@ -1,36 +1,27 @@
 ---
 name: Bug report
-about: Report an application or CDJ compatibility problem
+about: Report a reproducible problem with the public Windows application
 title: ''
 labels: ''
 assignees: ''
 ---
 
-**Environment**
-
-- Application version:
-- Windows version:
-- CDJ firmware version (original or modified):
-- Source type (SD MP3, MP3 CD, Audio CD, ISO, BIN/CUE):
-- SD card capacity and reader:
-- Partition style, filesystem and cluster size:
-- Number of tracks/folders:
-- Cache ON/OFF:
+**Application version and environment**
+- Version:
+- Windows version / architecture:
+- Run as administrator:
+- SD card capacity, type, filesystem and cluster size:
+- Reader:
+- CDJ firmware:
 
 **Steps to reproduce**
 
-1.
-2.
-3.
+**Expected behaviour**
 
-**Expected result**
+**Actual behaviour / exact error**
 
-**Actual result**
+**Windows verification and physical CDJ result**
+If applicable, indicate whether the card was safely ejected/reconnected and whether Verify SD card succeeded. Describe deck playback, browsing and waveform behaviour separately.
 
-**Error messages and screenshots**
-
-If available, attach a redacted `%APPDATA%\CDJWaveformGenerator\last-error.txt`. Do not upload copyrighted recordings, proprietary firmware, full card snapshots or personal information.
-
-**Hardware checks**
-
-Does the issue occur on the actual deck? Does it occur without generated PDJs? Have you retained a full backup?
+**Diagnostics**
+Use Expand and Copy on the session log to include relevant messages and timings. The current error report is usually at %APPDATA%\CDJ1000MK3\Logs\last-error.txt (see Storage). Redact personal paths or track details. Do not attach private audio or recovery files.
