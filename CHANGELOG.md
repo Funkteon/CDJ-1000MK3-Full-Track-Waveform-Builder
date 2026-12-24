@@ -1,6 +1,6 @@
 # Changelog
 
-A selected history of the major development milestones. Earlier release candidates were private development builds.
+A selected history of the major development milestones. Earlier release candidates were private development builds. Entries below v1.0.0 are historical; they describe functionality at the time, not necessarily features available in the public executable.
 
 ## v1.0.0 (24 December 2026)
 
@@ -8,7 +8,7 @@ A selected history of the major development milestones. Earlier release candidat
 - Native UI modernisation, compact drive controls, settings and storage menus, progressive waveform colouring, two progress indicators, cumulative session diagnostics and application icon.
 - Content-addressed waveform/BPM cache, verified PC-to-SD synchronisation, multi-track folder moves, Quick Move and full verification.
 - Reversible native gain editor, receipt-backed recovery, and improved decoder and I/O profiling. Waveform calculation and the established verification safeguards are retained.
-- Retired direct SD editing helper executables (MP3packer and mp3rgain) are omitted. The active native gain editor remains available.
+- Retired direct SD editing helper executables (MP3packer and mp3rgain) are omitted. The active single-track native gain editor remains available. Direct ID3 tag editing and VBR-to-CBR conversion are disabled; artist/album display and CBR/VBR detection remain available.
 - Automated verification: 246 regression tests passed, one optional skip; Windows x64 executable and icon resource verified. Prior RC16.2 physical-CDJ development tests succeeded.
 
 ## v1.0 RC15.8
